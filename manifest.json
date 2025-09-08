@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon AOD Offer Scraper",
+  "version": "1.1.0",
+  "description": "Jump to AOD and render a clean table with your default filters applied.",
+  "permissions": ["scripting", "tabs", "storage"],
+  "host_permissions": [
+    "*://www.amazon.com/*",
+    "*://smile.amazon.com/*",
+    "*://amazon.com/*"
+  ],
+  "action": { "default_title": "Scrape AOD" },
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html"
+}

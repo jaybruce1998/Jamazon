@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>AOD Defaults</title>
+<style>
+  body { font-family: system-ui; padding: 16px; max-width: 560px; }
+  label { display:block; margin:10px 0 4px; }
+  select { padding:6px; }
+  .row { display:flex; gap:12px; align-items:center; margin-top:16px; }
+  button { padding:8px 12px; }
+</style>
+
+<h1>AOD Default Filters</h1>
+
+<label>Condition</label>
+<select id="condition">
+  <option value="any">Any</option>
+  <option value="new">New only</option>
+  <option value="used">Used only</option>
+  <option value="renewed">Renewed only</option>
+</select>
+
+<label>Delivery type</label>
+<select id="delivery">
+  <option value="any">Any</option>
+  <option value="prime">Prime-eligible only</option>
+  <option value="ships_from_amazon">Ships from Amazon.com</option>
+</select>
+
+<div class="row">
+  <button id="save">Save</button>
+  <span id="status"></span>
+</div>
+
+<script>
+  const els = {
+    condition: document.getElementById('condition'),
+    delivery: document.getElementById('delivery'),
+    status: document.getElementById('status')
+  };
+
+  chrome.storage.sync.get(
+    { aodCondition: 'any', aodDelivery: 'any' },
+    ({ aodCondition, aodDelivery }) => {
+      els.condition.value = aodCondition;
+      els.delivery.value = aodDelivery;
+    }
+  );
+
+  document.getElementById('save').onclick = () => {
+    chrome.storage.sync.set(
+      {
+        aodCondition: els.condition.value,
+        aodDelivery: els.delivery.value
+      },
+      () => {
+        els.status.textContent = 'Saved';
+        setTimeout(() => (els.status.textContent = ''), 1000);
+      }
+    );
+  };
+</script>
